@@ -7,6 +7,27 @@ un escrito, BOE y BORME, Registro Mercantil, doctrina de Hacienda y del TEAC, or
 Catastro y convenios colectivos. La skill `jurisprudenciator` explica qué herramienta usar para cada
 cosa y detiene el trabajo si el conector no responde: nunca se cita de memoria.
 
+## Skills: cuándo consulta Claude a Jurisprudenciator
+
+No hace falta pedirlo. Cada skill se activa sola cuando la conversación toca su materia y lleva a
+Claude a la herramienta que corresponde:
+
+| Si preguntas… | Skill |
+|---|---|
+| Cualquier duda jurídica: «¿puedo…?», «¿qué plazo tengo…?», «¿es legal…?» | `consulta-juridica` |
+| Sentencias, doctrina del Supremo, de una Audiencia, del TC o del TJUE; un informe de jurisprudencia | `buscar-jurisprudencia` |
+| Si las sentencias y los artículos de un escrito existen y dicen eso | `verificar-citas` |
+| Qué dice hoy un artículo, qué ley regula algo, cuándo se reformó | `consultar-legislacion` |
+| Qué ha salido en el BOE o el BORME, edictos, subastas, convocatorias | `vigilar-boe` |
+| Cómo tributa algo, consultas de la DGT, resoluciones del TEAC | `doctrina-tributaria` |
+| Qué convenio se aplica, tablas, jornada, vigencia; criterios de la Inspección | `convenios-e-inspeccion` |
+| Referencia catastral, superficie o uso de un inmueble | `datos-catastro` |
+| Administrador, domicilio o situación de una sociedad; doctrina registral | `sociedades-y-registros` |
+| La ordenanza de un ayuntamiento: terrazas, ruido, ZBE, IBI, plusvalía | `ordenanzas-municipales` |
+
+Además: `jurisprudenciator` (mapa de todas las herramientas), `redaccion-rapida` (escritos
+completos) y `perfil-de-estilo` (tu forma de escribir).
+
 ## Primer uso: tu estilo
 
 La primera vez que se vaya a redactar, Claude te pedirá entre 3 y 5 escritos tuyos de referencia y

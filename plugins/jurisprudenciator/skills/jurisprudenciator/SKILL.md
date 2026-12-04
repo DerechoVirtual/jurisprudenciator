@@ -1,6 +1,6 @@
 ---
 name: jurisprudenciator
-description: Guía de uso del conector Jurisprudenciator, que decide qué herramienta consultar para cada necesidad jurídica española. Úsala cuando el abogado pida sentencias o jurisprudencia (TS, AN, TSJ, AP, juzgados, TC, TJUE), verificar un ECLI o ROJ, el texto vigente de un artículo, revisar las citas de un escrito, el BOE o el BORME, los datos de una sociedad, doctrina de Hacienda o del TEAC, una ordenanza municipal, datos catastrales de un inmueble o el convenio colectivo aplicable.
+description: Guía general del conector Jurisprudenciator, con el mapa completo de sus herramientas y la regla de no trabajar sin él. Úsala en cualquier tarea de Derecho español que mezcle varias fuentes o que no encaje en una skill más concreta del plugin, al redactar o revisar un escrito jurídico, al empezar a trabajar un asunto, y cuando pregunten qué puede hacer Jurisprudenciator, cómo se conecta o por qué no responde.
 ---
 
 # Jurisprudenciator: qué herramienta usar para cada cosa
@@ -50,8 +50,29 @@ conector, que pide iniciar sesión con la cuenta de Jurisprudenciator la primera
 | Ordenanzas y reglamentos municipales | `buscar_ordenanzas` → `leer_ordenanza` | Terrazas, ruido, ZBE, residuos, VUT, IBI, ICIO, plusvalía. Si el municipio no está cubierto, lo dice en una llamada: no reintentes. |
 | Datos catastrales de un inmueble o finca | `consultar_catastro` (+ `callejero_catastro` si la dirección no casa) | Por referencia catastral, dirección, polígono y parcela o coordenadas. No da titular ni valor catastral; no cubre País Vasco ni Navarra. |
 | Convenio colectivo aplicable | `buscar_convenio` → `leer_convenio`, `vigencia_convenio` | Sector y territorio en lenguaje natural; `articulo` o `buscar_en` para ir a la cláusula exacta. |
+| Criterios técnicos de la Inspección de Trabajo | `buscar_criterios_inspeccion_trabajo` → `ficha_criterio_inspeccion_trabajo` | Por tema o por número de criterio; da el PDF oficial. |
+| Doctrina registral (Registro de la Propiedad y Mercantil) | `buscar_resoluciones_registrales` → `leer_resolucion_registral` | Resoluciones de la DGSJFP por tema, fechas o referencia BOE-A. |
+| Normativa de vivienda y turismo en una fecha | `consultar_normativa_vivienda_turismo` | `norma`, `articulo` y `fecha` (AAAA-MM-DD): la redacción aplicable ese día. |
 | Método de redacción de un escrito que no cubre ninguna skill instalada | `escritos_disponibles`, `guia_escrito` | Si una skill del plugin ya cubre el escrito, sigue la skill. |
 | Diagnóstico del conector | `estado` | |
+
+## Skills por caso de uso
+
+Cuando la tarea sea una sola de estas, sigue su skill, que trae el procedimiento completo:
+
+| Caso | Skill |
+|---|---|
+| Una duda jurídica cualquiera | `consulta-juridica` |
+| Sentencias, doctrina o informe de jurisprudencia | `buscar-jurisprudencia` |
+| Comprobar las citas de un texto | `verificar-citas` |
+| Texto vigente de un artículo o norma por materia | `consultar-legislacion` |
+| BOE o BORME de un día, edictos, convocatorias | `vigilar-boe` |
+| Hacienda, DGT, TEAC | `doctrina-tributaria` |
+| Convenio colectivo o Inspección de Trabajo | `convenios-e-inspeccion` |
+| Un inmueble o una finca | `datos-catastro` |
+| Una sociedad o una calificación registral | `sociedades-y-registros` |
+| Norma de un ayuntamiento | `ordenanzas-municipales` |
+| Redactar un escrito completo | `redaccion-rapida` |
 
 ## Flujo para citar jurisprudencia
 
