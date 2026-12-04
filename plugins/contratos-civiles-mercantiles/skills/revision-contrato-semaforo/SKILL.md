@@ -5,6 +5,8 @@ description: >-
   ejecutivo, tabla Cláusula | Riesgo (ROJO, ÁMBAR, VERDE) | Motivo y base legal | Propuesta, cláusulas
   que faltan y conclusión. Lee el contrato entero, identifica su tipo y la norma imperativa aplicable,
   comprueba cada artículo con Jurisprudenciator y busca jurisprudencia de cada cláusula en ROJO.
+  Solo señala riesgos que puede demostrar con el texto y con la norma; si el contrato está bien, lo
+  dice («Listo para firmar») y no inventa reparos.
   Distingue contratos entre empresas (autonomía de la voluntad y control de incorporación) de los
   celebrados con consumidores. Úsala con «revísame este contrato», «qué riesgos tiene», «me lo han
   pasado para firmar», «puedo firmarlo», «semáforo». Si es un clausulado de adhesión con consumidores,
@@ -42,6 +44,21 @@ Cita solo lo que devuelva Jurisprudenciator (artículo vigente, ECLI o ROJ con s
 
 Referencias del plugin: `references/anclas-normativas-contratos.md` (cómo pedir cada norma) y `references/formato-y-entrega-contratos.md` (entregables, maquetación, nota, citas, datos y resumen). Léelas antes de redactar.
 
+## Criterio de la revisión: si el contrato está bien, está bien
+
+Una revisión vale lo que valen sus hallazgos. Un informe que siempre encuentra «algo» no sirve al abogado: le hace perder tiempo y deja de creerse el semáforo. Estas reglas mandan sobre el resto de la skill.
+
+1. **«Sin reparos» es un resultado válido.** Si el contrato no tiene cláusulas en ROJO ni en ÁMBAR, el informe lo dice en su primera línea («LISTO PARA FIRMAR») y se queda ahí. No hay un número mínimo de hallazgos, ni de cláusulas en ÁMBAR, ni de «cláusulas que faltan». No busques un reparo para no entregar el informe vacío.
+2. **Solo es hallazgo (ROJO o ÁMBAR) lo verificable.** Cada uno lleva tres cosas, y si falta alguna no entra en la tabla:
+   - el **pasaje literal** de la cláusula, entre comillas (en una contradicción, los DOS pasajes que chocan; en una omisión exigida por la ley, el sitio donde debería estar);
+   - el **riesgo concreto para el cliente** en su posición (qué puede pasarle y cuándo), no un riesgo genérico de cualquier contrato;
+   - la **norma leída** con `buscar_articulo` en esta conversación (y, en ROJO, la resolución leída) que lo sostiene.
+   Cuentan: cláusula contraria a norma imperativa, nula o ineficaz; cita legal del contrato errónea (artículo que no existe, derogado o que dice otra cosa, comprobado con `buscar_articulo` o `verificar_escrito`); contradicción entre dos cláusulas; plazo, importe o parte indeterminados de forma que la obligación no se puede exigir; requisito de forma o contenido que la ley exige y falta; desequilibrio con consecuencia económica identificable para el cliente.
+3. **Lo opinable va aparte y no tiene color.** Preferencias de redacción, «podría precisarse», «sería conveniente añadir», cláusulas habituales que el contrato no trae pero que ninguna norma exige y cuya falta no perjudica al cliente en su posición: van, si de verdad aportan, a un apartado final **«Sugerencias opcionales (no son defectos)»**, con un máximo de cinco, sin semáforo, y no cuentan para el veredicto. Si no hay ninguna que merezca la pena, el apartado no se pone.
+4. **Refutación antes de entregar (una sola pasada).** Con la tabla ya hecha y antes de redactar el informe, intenta tumbar cada ROJO y cada ÁMBAR: ¿el pasaje citado está literalmente en el contrato?; ¿otra cláusula, una definición o un anexo ya resuelven lo que señalo?; ¿el artículo leído dice de verdad lo que le atribuyo y se aplica a este tipo de contrato y a estas partes (empresa o consumidor)?; ¿la cláusula es simplemente válida y poco favorable (entonces, como mucho ÁMBAR con riesgo económico concreto, o sugerencia)?; ¿mi propuesta crea una contradicción con otra cláusula? Lo que no se sostiene baja de color, pasa a sugerencia o se elimina. En este paso no se añaden hallazgos nuevos ni se hacen consultas que no sean para confirmar o descartar uno ya anotado.
+5. **Estabilidad entre revisiones.** Si en la conversación o en la carpeta del asunto está tu informe anterior de este mismo contrato y lo que recibes es la versión con aquellas propuestas aplicadas: comprueba hallazgo por hallazgo si se corrigió; **no reabras** las cláusulas que entonces fueron VERDE y no han cambiado; **no señales** como riesgo un texto que es la propuesta que tú mismo redactaste; no cambies de criterio sobre una cláusula idéntica. Solo cabe un hallazgo nuevo si está en el texto que ha cambiado o si es un error objetivo que antes se pasó (dilo expresamente: «en la revisión anterior no se detectó»). Si todo lo señalado está corregido y no hay nada nuevo, el veredicto es «LISTO PARA FIRMAR».
+6. **Veredicto en la primera línea del informe y del resumen**, con una de estas tres fórmulas: **LISTO PARA FIRMAR** (ningún ROJO ni ÁMBAR), **CON REPAROS** (hay ÁMBAR y ningún ROJO: se puede firmar negociando lo indicado) o **NO FIRMAR** (hay al menos un ROJO: no se firma sin cambiarlo).
+
 ## Cuándo usarla
 
 - El cliente ha recibido un contrato o borrador de la otra parte y pregunta si puede firmarlo o qué riesgos tiene.
@@ -75,7 +92,7 @@ Lee cada artículo con `buscar_articulo` en esta conversación antes de usarlo c
 
 ### Paso 1. Lectura completa e índice
 
-Lee el contrato entero antes de valorar ninguna cláusula. Haz un índice con la numeración original (no la renumeres), las definiciones y las remisiones internas. Anota contradicciones entre cláusulas, definiciones usadas con dos sentidos y remisiones a cláusulas o anexos inexistentes: son riesgo ÁMBAR por sí mismas (la cláusula oscura no favorece a quien la redactó, CC 1288).
+Lee el contrato entero antes de valorar ninguna cláusula. Haz un índice con la numeración original (no la renumeres), las definiciones y las remisiones internas. Anota contradicciones entre cláusulas (con los dos pasajes que chocan), definiciones usadas con dos sentidos y remisiones a cláusulas o anexos inexistentes: son riesgo ÁMBAR cuando afectan a una obligación del cliente o de la otra parte (la cláusula oscura no favorece a quien la redactó, CC 1288); si no cambian lo que cada parte debe, son como mucho una sugerencia opcional.
 
 ### Paso 2. Calificación y régimen
 
@@ -88,8 +105,8 @@ Lee el contrato entero antes de valorar ninguna cláusula. Haz un índice con la
 ### Paso 3. Clasificación de cada cláusula
 
 - **ROJO**: nula, abusiva, ineficaz o gravemente perjudicial para el cliente; hay que cambiarla o no firmar. Exige artículo leído y jurisprudencia leída (apartado 8 del formato).
-- **ÁMBAR**: desequilibrada, ambigua, incompleta o con un riesgo económico relevante; conviene negociarla. Artículo leído; jurisprudencia cuando la validez de ese tipo de cláusula la discuten los tribunales.
-- **VERDE**: correcta y equilibrada para la posición del cliente. Basta la base legal si la hay.
+- **ÁMBAR**: válida, pero con un riesgo concreto y relevante para el cliente que puedes describir (desequilibrio con consecuencia económica, ambigüedad que admite dos lecturas con resultado distinto, obligación que no se puede exigir tal como está escrita); conviene negociarla. Artículo leído; jurisprudencia cuando la validez de ese tipo de cláusula la discuten los tribunales. «Se podría redactar mejor» no es ÁMBAR.
+- **VERDE**: correcta para la posición del cliente. Basta la base legal si la hay. Es el color por defecto: una cláusula solo sale de VERDE si cumple lo que exige el «Criterio de la revisión». Un contrato entero en VERDE es un resultado normal.
 
 El color se asigna **desde la posición del cliente**: una cláusula penal alta es ROJO para quien la paga y puede ser VERDE para quien la cobra. Si la cláusula es válida pero perjudica al cliente, es ÁMBAR, no ROJO; di en el motivo que es válida.
 
@@ -117,14 +134,14 @@ Para los intereses moratorios entre profesionales, la doctrina los trata como cl
 
 ### Paso 5. Jurisprudencia
 
-- Busca con las consultas de la tabla y reformula como máximo dos veces cambiando términos, no filtros. Si tras dos reformulaciones no hay ninguna resolución aplicable a una cláusula en ROJO, aplica la puerta: detén el informe y dile al abogado qué consulta falló.
+- Busca solo la jurisprudencia de las cláusulas que hayas calificado en ROJO (o en ÁMBAR discutida): si el contrato no tiene ninguna, no hay nada que buscar y el informe no necesita jurisprudencia. Usa las consultas de la tabla y reformula como máximo dos veces cambiando términos, no filtros. Si tras dos reformulaciones no hay ninguna resolución aplicable a una cláusula en ROJO, aplica la puerta: detén el informe y dile al abogado qué consulta falló.
 - Prefiere la Sala Primera y lo reciente (`anios=5` si hay mucha doctrina antigua). Usa una Audiencia Provincial solo si el Supremo no tiene doctrina sobre el punto o el pleito irá a esa plaza, y dilo: «doctrina de Audiencia Provincial».
 - Lee con `leer_sentencias` (`parrafos=3`) solo lo que vayas a citar. Transcribe el párrafo de la **decisión de la Sala**, no el resumen de los motivos del recurrente ni un voto particular; si los `terminos` devuelven el motivo, repite con los términos del fallo.
 - No traslades doctrina de consumidores a un contrato entre empresas ni al revés: di en el motivo qué régimen aplicó la sentencia.
 
 ### Paso 6. Cláusulas que faltan
 
-Compara el contrato con el contenido mínimo de su tipo (la skill de ese contrato lo detalla) y, como mínimo, con: objeto preciso; precio, revisión y forma y plazo de pago; duración, prórroga y preaviso; entrega o recepción y aceptación; garantías y su plazo; responsabilidad y su tope con la excepción del dolo; fuerza mayor (CC 1105); causas de resolución y consecuencias; cláusula penal, si interesa al cliente; confidencialidad; datos personales; propiedad intelectual; cesión; notificaciones con medio fehaciente; ley aplicable y fuero o arbitraje; integridad del acuerdo; identificación de firmantes y su título. Anota solo las que el cliente necesite en su posición.
+Compara el contrato con el contenido mínimo de su tipo (la skill de ese contrato lo detalla) y, como mínimo, con: objeto preciso; precio, revisión y forma y plazo de pago; duración, prórroga y preaviso; entrega o recepción y aceptación; garantías y su plazo; responsabilidad y su tope con la excepción del dolo; fuerza mayor (CC 1105); causas de resolución y consecuencias; cláusula penal, si interesa al cliente; confidencialidad; datos personales; propiedad intelectual; cesión; notificaciones con medio fehaciente; ley aplicable y fuero o arbitraje; integridad del acuerdo; identificación de firmantes y su título. Esta lista es una ayuda para no olvidar nada, no una plantilla que todo contrato deba cumplir. Entra en «Cláusulas que faltan» solo la que **la ley exige** para ese contrato (con su artículo leído) o aquella cuya ausencia causa al cliente, en su posición, un **perjuicio concreto** que puedes describir (por ejemplo, el cliente cobra a plazo y no hay interés de demora ni garantía). Si el silencio del contrato lo suple la ley de forma aceptable para el cliente (derecho dispositivo), no falta nada: como mucho es una sugerencia opcional. Si no falta ninguna, el apartado dice «Ninguna» y no se rellena.
 
 ### Tributación y formalidades
 
@@ -135,13 +152,14 @@ Señala si el contrato puede exigir escritura, inscripción, depósito de fianza
 **Informe de revisión en Word** (apartados 4 y 6 del formato). Nombre: `revision-<tipo>-<parte-principal>-<AAAAMMDD>.docx`. Orden:
 
 1. **Encabezado**: cliente y posición, contrato revisado (título, versión o fecha, número de páginas, anexos recibidos y anexos que faltan), fecha del informe.
-2. **Resumen ejecutivo** (5-10 líneas): número de cláusulas en ROJO, ÁMBAR y VERDE; los dos o tres riesgos principales; recomendación: firmar, firmar con los cambios indicados o no firmar.
+2. **Resumen ejecutivo** (5-10 líneas; 2-3 si no hay reparos). Su **primera línea es el veredicto**: «LISTO PARA FIRMAR», «CON REPAROS» o «NO FIRMAR» (criterio 6). Después: número de cláusulas en ROJO, ÁMBAR y VERDE y los riesgos principales **que haya** (ninguno, uno o varios: no se completan hasta «dos o tres»). Si el contrato es la versión corregida de uno ya revisado, di qué hallazgos anteriores quedan resueltos y cuáles siguen.
 3. **Régimen jurídico**: tipo de contrato, contrato entre empresas o con consumidor, negociado o de adhesión, norma imperativa leída.
 4. **Tabla de semáforo** en el orden del contrato: `Cláusula | Riesgo | Motivo y base legal | Propuesta`. Una fila por cláusula (las VERDE que no aporten nada pueden agruparse en una fila «Resto de cláusulas»). En «Motivo y base legal», el artículo con su norma y, en ROJO y en las ÁMBAR cuya validez discute la doctrina, el párrafo literal entre comillas con órgano, fecha, número y ECLI. En «Propuesta», el texto alternativo o qué hay que negociar.
-5. **Cláusulas que faltan**: tabla `Cláusula | Por qué la necesita el cliente | Propuesta`.
+5. **Cláusulas que faltan**: tabla `Cláusula | Norma que la exige o perjuicio concreto para el cliente | Propuesta`, o «Ninguna».
 6. **Verificación de las partes**: resultado de `buscar_empresa_mercantil` de cada sociedad (estado, cargo del firmante) o remisión a `verificacion-partes-contrato` si hay que profundizar.
 7. **Tributación y formalidades a comprobar**.
-8. **Conclusión y próximos pasos**: qué cambiar antes de firmar y si procede `negociacion-contrapropuesta`.
+8. **Conclusión y próximos pasos**: qué cambiar antes de firmar y si procede `negociacion-contrapropuesta`; si no hay nada que cambiar, se dice en una línea.
+   - **Sugerencias opcionales (no son defectos)**, solo si las hay (criterio 3): lista breve, sin semáforo.
 9. **Normativa y jurisprudencia consultadas**: artículo, norma y «vigente desde»; resoluciones con órgano, fecha, número y ECLI.
 
 **Reparto para la redacción rápida:** cierras tú en el plan la lectura completa, la calificación y el color de cada cláusula (pasos 1 a 3). Secciones: encabezado, resumen ejecutivo y régimen jurídico / un bloque de cláusulas del contrato por redactor (objeto y precio / responsabilidad y penas / duración y resolución / cláusulas finales), cada uno con su tabla `Cláusula | Riesgo | Motivo y base legal | Propuesta` y la jurisprudencia de sus cláusulas en ROJO / cláusulas que faltan, verificación de partes, tributación y formalidades / conclusión y normativa y jurisprudencia consultadas.
@@ -160,6 +178,8 @@ Si en el entorno no se pueden crear archivos, entrega el texto completo con esos
 - [ ] Ninguna cláusula entre empresas calificada de «abusiva»; ninguna doctrina de consumo aplicada a un contrato entre empresas sin decirlo.
 - [ ] Cada ECLI citado leído o comprobado con `buscar_por_cita`.
 - [ ] Las propuestas mantienen las definiciones del contrato y no crean contradicciones con otras cláusulas.
+- [ ] Cada ROJO y cada ÁMBAR lleva pasaje literal, riesgo concreto para el cliente y norma leída, y ha pasado la refutación (criterio 4); lo opinable está en «Sugerencias opcionales» o fuera. Ningún hallazgo puesto para rellenar.
+- [ ] Veredicto en la primera línea («LISTO PARA FIRMAR», «CON REPAROS» o «NO FIRMAR») y coherente con la tabla. Si es una segunda revisión, no se reabre lo que fue VERDE ni se contradice el informe anterior (criterio 5).
 - [ ] `verificar_escrito` pasado por cada redactor sobre las frases de su sección que citan normas (y por ti sobre lo que redactes sin equipo); los avisos de «posible disonancia» contrastados con el artículo leído.
 - [ ] Sin tipos ni importes tributarios no comprobados; sin datos personales inventados.
 - [ ] Resumen en el chat según el apartado 10 del formato: qué se revisó y para quién, cláusulas en ROJO y cómo se proponen resolver, datos y anexos que faltan, tabla de jurisprudencia citada (ECLI · órgano · fecha · qué sostiene) y próximo paso.
