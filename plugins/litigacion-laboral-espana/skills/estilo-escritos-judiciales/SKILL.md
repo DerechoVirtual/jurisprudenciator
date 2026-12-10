@@ -130,6 +130,23 @@ Fórmula recurrente:
 > 2.º.. [3.º Costas solo si es recurso — art. 235 LRJS; en la instancia social no hay
 > condena en costas ordinaria]."
 
+### 11. Los números del contrario y una proyección
+
+Cuando la empresa (o la contraria) reprocha un incumplimiento cuantitativo (bajo rendimiento, objetivos, horas), se responde **con sus propios datos**: la carta de despido, el pliego de cargos o su tabla, citando la página. Si el periodo no ha terminado, se **proyecta** diciendo el método («a razón proporcional mensual») y se compara con los periodos que la propia empresa usa de referencia. El apartado se cierra negando, uno a uno y en una sola frase, los elementos que exige la sanción.
+
+```
+EJEMPLO FICTICIO: Con los datos de la propia carta, a un mes del cierre la facturación ya supera la del año de referencia, y prolongada a razón proporcional mensual lo excedería en un [N] %. No consta, por tanto, ninguna disminución del rendimiento; tampoco continuada y, menos aún, voluntaria, que es lo que exige el art. 54.2.e) ET.
+```
+
+### 12. Lista con su para qué y conceder para neutralizar
+
+- **Lista con su para qué:** al enumerar lo que la contraria obtuvo o usó (datos, ficheros, registros), cada elemento lleva entre paréntesis para qué le sirve. La lista prueba así la intención y no solo el hecho.
+- **Conceder y neutralizar:** si hay doctrina que favorece a la contraria, se expone con lealtad (verificada con `jurisprudenciator`) y en el párrafo siguiente se demuestra con **su propia conducta** que no le es aplicable, en una o dos frases.
+
+```
+EJEMPLO FICTICIO: Es cierto que lo que el trabajador recuerda es experiencia propia y de libre uso. Pero quien copia los ficheros demuestra que no los retenía en la memoria.
+```
+
 ## Flujo
 
 ### 1. Cargar escrito
